@@ -77,7 +77,7 @@ export async function doctor() {
   }
   if (t.maxPostsPerDay > 8) warnings.push('more than 8 posts a day is a spam signal, not a strategy');
 
-  console.log('\nKitchen Radar doctor\n');
+  console.log('\nWorth Full Price doctor\n');
   console.log(`Catalogue      ${catalogue.length} products, ${unverified} unverified ASINs`);
   console.log(`Price history  ${covered}/${catalogue.length} products covered, ${Object.keys(observations).length} keys`);
   console.log(`Thresholds     ${pct(t.minDiscountVsMedian)} under median, within ${pct(t.maxDistanceFromLow)} of low, min $${t.minPrice}`);

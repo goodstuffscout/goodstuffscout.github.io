@@ -12,15 +12,15 @@ const product = {
 
 test('a verified product links to its own /dp/ page', () => {
   assert.equal(
-    productUrl(product, 'kitchenradar-20'),
-    'https://www.amazon.com/dp/B0BBYNPV33?tag=kitchenradar-20'
+    productUrl(product, 'worthfullprice-20'),
+    'https://www.amazon.com/dp/B0BBYNPV33?tag=worthfullprice-20'
   );
 });
 
 test('an unverified product falls back to a tagged search', () => {
-  const url = productUrl({ ...product, verified: false }, 'kitchenradar-20');
+  const url = productUrl({ ...product, verified: false }, 'worthfullprice-20');
   assert.match(url, /^https:\/\/www\.amazon\.com\/s\?k=/);
-  assert.match(url, /&tag=kitchenradar-20$/);
+  assert.match(url, /&tag=worthfullprice-20$/);
 });
 
 test('the placeholder tag is dropped rather than published', () => {
@@ -37,7 +37,7 @@ test('a missing tag is treated the same as the placeholder', () => {
 });
 
 test('the sponsored attribute only appears when money is actually involved', () => {
-  assert.match(productCard(product, 'kitchenradar-20'), /rel="sponsored nofollow noopener"/);
+  assert.match(productCard(product, 'worthfullprice-20'), /rel="sponsored nofollow noopener"/);
   assert.match(productCard(product, 'REPLACE-ME-20'), /rel="nofollow noopener"/);
   assert.doesNotMatch(productCard(product, 'REPLACE-ME-20'), /sponsored/);
 });

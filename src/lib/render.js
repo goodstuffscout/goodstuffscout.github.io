@@ -9,7 +9,7 @@ export function renderMarkdown({ date, cfg, deals, rejected, econ, claimMode, sy
   const out = [];
   const warn = banner(claimMode);
 
-  out.push(`# Kitchen Radar — ${date}`);
+  out.push(`# Worth Full Price — ${date}`);
   out.push('');
   out.push(
     `**Marketplace** ${cfg.marketplace} · **Niche** ${cfg.niche} · **Commission** ${pct(cfg.commissionRate, 1)}`
@@ -110,7 +110,7 @@ export function renderTelegram({ date, cfg, deals, claimMode }) {
     out.push('\u26A0\uFE0F UNVERIFIED PRICES — re-check each one in SiteStripe before posting.');
     out.push('');
   }
-  out.push(`\u{1F373} <b>Kitchen Radar — ${date}</b>`);
+  out.push(`\u{1F373} <b>Worth Full Price — ${date}</b>`);
   out.push('');
 
   for (const d of deals) {

@@ -1,6 +1,8 @@
-# Kitchen Radar
+# Worth Full Price
 
-A deal-scoring pipeline for an Amazon US **kitchen** affiliate channel.
+A deal-scoring pipeline for an Amazon US **kitchen** affiliate channel, published
+under a brand that is deliberately not kitchen-only: the catalogue starts in the
+kitchen, and the same pipeline takes bakeware, storage, tools and other home goods.
 
 It answers one question every morning: *of everything in the catalogue, which few
 deals are genuinely worth a post today — and what is each one worth in commission?*

@@ -11,7 +11,7 @@ import { fetch } from './commands/fetch.js';
 import { pending } from './commands/pending.js';
 
 const HELP = `
-Kitchen Radar — deal scoring for an Amazon US kitchen affiliate channel
+Worth Full Price — deal scoring for an Amazon US kitchen affiliate channel
 
   node src/cli.js demo    [--days 180] [--seed 7] [--date YYYY-MM-DD]
       Write synthetic price history so the engine can be tested with no API key.

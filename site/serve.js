@@ -41,4 +41,4 @@ http
       res.end(data);
     });
   })
-  .listen(PORT, () => console.log(`Kitchen Radar preview: http://localhost:${PORT}`));
+  .listen(PORT, () => console.log(`Worth Full Price preview: http://localhost:${PORT}`));

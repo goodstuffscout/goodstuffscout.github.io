@@ -1,9 +1,9 @@
 ---
 title: Affiliate disclosure
-description: How Kitchen Radar is funded, and what an Amazon Associates link does.
+description: How Worth Full Price is funded, and what an Amazon Associates link does.
 ---
 
-Kitchen Radar is a participant in the Amazon Services LLC Associates Programme, an affiliate advertising programme designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
+Worth Full Price is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
 
 ## What this means in practice
 

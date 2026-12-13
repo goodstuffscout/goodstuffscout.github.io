@@ -279,8 +279,8 @@ if (tag === 'REPLACE-ME-20') {
 if (!radarAllowed && dataset.source === 'synthetic') {
   console.log('\n! Radar hidden: the price history is synthetic. Rebuild with --preview-data to see it locally.');
 }
-if (site.domain.includes('kitchenradar.example')) {
-  console.log('\n! Canonical URLs still point at kitchenradar.example. Set site/config.json "domain" before deploying.');
+if (/\.example(?:\/|$)|example\.(?:com|org|net)/.test(site.domain)) {
+  console.log('\n! Canonical URLs still point at a placeholder domain. Set site/config.json "domain" before deploying.');
 } else {
   console.log(`  domain: ${site.domain}`);
 }

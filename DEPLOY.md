@@ -6,46 +6,66 @@ root-relative (`/guides/`, not `../guides/`). A GitHub *project* page
 (`user.github.io/repo/`) will break navigation, and `site/build.js` refuses to
 build a subpath domain rather than ship broken links.
 
-## Step 0 — set the domain first
+The repository is already configured for `https://worthfullprice.github.io`, and
+the About page carries the contact address. If you choose a different account
+name, change both before pushing.
 
-Edit `site/config.json`:
+## Step 0 — check the domain
+
+`site/config.json` should say:
 
 ```json
-"domain": "https://yourname.github.io"
+"domain": "https://worthfullprice.github.io"
 ```
 
 This sets the canonical URL, Open Graph URLs, sitemap, RSS and `robots.txt`. If it
-is wrong, search engines are told the wrong address for every page.
-
-Then rebuild and check that the warning is gone:
+is wrong, search engines are told the wrong address for every page. Then:
 
 ```bash
 node site/build.js
 ```
 
+The build prints the domain it used and warns if it still looks like a
+placeholder.
+
 ## Route A — GitHub Pages (free, automatic)
 
-1. Create a GitHub account if you do not have one.
-2. Create a **public** repository named exactly `<your-username>.github.io`
-   — for example `raymond.github.io`. That name is what makes it serve from the
-   root instead of a subpath.
-3. If you have GitHub Desktop: *Add local repository* → this folder → *Publish*.
-   Otherwise, from this folder:
+The site must live at a root address, so the repository name decides the URL.
+GitHub serves `<account>.github.io` from a repository of exactly that name, where
+`<account>` is a user or an organisation.
+
+Use an **organisation** for the brand name. GitHub allows one free personal
+account per person; a second personal account for a business violates that rule,
+while a free organisation is the sanctioned way to get the brand URL.
+
+1. Sign in at <https://github.com> with your existing account.
+2. Open <https://github.com/organizations/plan> and choose **Free**.
+3. Organisation name: `worthfullprice`. Use the site's contact address as the
+   organisation email.
+4. Inside the organisation, create a **public** repository named exactly
+   `worthfullprice.github.io` — empty, no README, no .gitignore.
+5. Push this folder. With GitHub Desktop: *Add local repository* → this folder →
+   *Publish*. From a terminal:
 
    ```bash
-   git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
+   git remote add origin https://github.com/worthfullprice/worthfullprice.github.io.git
    git push -u origin main
    ```
 
-   Over HTTPS you will need a personal access token instead of a password
-   (GitHub → Settings → Developer settings → Personal access tokens → Fine-grained,
-   with *Contents: read and write* on this repository).
-4. In the repository: **Settings → Pages → Build and deployment → Source:
+   Over HTTPS you need a personal access token instead of a password
+   (GitHub → Settings → Developer settings → Personal access tokens →
+   Fine-grained, with *Contents: read and write* on this repository).
+6. In the repository: **Settings → Pages → Build and deployment → Source:
    GitHub Actions**.
-5. Push anything, or run the workflow manually from the **Actions** tab. The
+7. Push anything, or run the workflow manually from the **Actions** tab. The
    workflow runs the tests, builds `dist/`, and publishes it. If a test fails,
    nothing deploys.
-6. The site is live at `https://<your-username>.github.io`.
+8. The site is live at `https://worthfullprice.github.io`.
+
+If you would rather use your personal account, name the repository
+`<your-username>.github.io`, set `site/config.json` to
+`https://<your-username>.github.io`, and change the contact address in
+`site/content/pages/about.md`. Everything else is identical.
 
 The workflow lives in `.github/workflows/pages.yml`. It has no dependencies to
 install, so it takes about a minute.
@@ -67,8 +87,8 @@ less fine once you are publishing weekly.
 
 1. **Google Search Console** (free): add the property, verify with the HTML tag
    (paste it into `site/public/` or the layout `<head>`), submit
-   `https://your-domain/sitemap.xml`. This is how pages get indexed at all —
-   without it you are waiting for Google to find you by luck.
+   `https://worthfullprice.github.io/sitemap.xml`. This is how pages get indexed
+   at all — without it you are waiting for Google to find you by luck.
 2. **Bing Webmaster Tools** (free): same, and it feeds DuckDuckGo.
 3. Open the live site on a phone and click three links. Root-relative links are
    the thing that breaks when the domain changes.
@@ -79,21 +99,22 @@ less fine once you are publishing weekly.
 The application is one-shot: a rejection is not an invitation to reapply later.
 Do not spend it early.
 
-- **10 or more original posts.** There are 13.
-- **A working contact address.** Not built yet — it needs a real email from you.
-  Put it on the About page. Reviewers look for a way to reach the person behind
-  the site, and its absence is a plausible reason to decline.
+- **10 or more original posts.** There are 16.
+- **A working contact address.** Set: `worthfullprice@gmail.com`, linked from the
+  About page. Reviewers look for a way to reach the person behind the site, and
+  its absence is a plausible reason to decline.
 - **The disclosure page live**, saying you earn from qualifying purchases.
 - **A site that has been live and indexed for a while.** A domain registered
-  yesterday with thirteen posts reads as a link farm. Weeks of indexed pages and
+  yesterday with sixteen posts reads as a link farm. Weeks of indexed pages and
   a Search Console record of impressions read as a real site.
 - **No placeholder tags.** Already enforced: links are untagged until
   `affiliateTag` is a real tag, and untagged links are ordinary Amazon links.
 
 ## The one thing worth paying for, eventually
 
-`yourname.github.io` works and costs nothing. A registered domain costs roughly
-$10–12 a year and is the highest-return $10 in this project: it is what separates
-a site that looks like a business from one that looks like a weekend. It is not
-required to start, and it is not required to earn. Buy it once the site has
-traffic worth protecting.
+`worthfullprice.github.io` works and costs nothing. `worthfullprice.com` was
+unregistered when this was written — check it again, and if it is still free,
+roughly $10–12 a year is the highest-return purchase in this project: it is what
+separates a site that looks like a business from one that looks like a weekend.
+It is not required to start, and it is not required to earn. Buy it once the site
+has traffic worth protecting.
