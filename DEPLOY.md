@@ -1,29 +1,24 @@
-# Publishing the site, for ~$11 a year
+# Publishing the site, for $0
 
 The site is static HTML. It needs a host, not a server. Every internal link is
 root-relative (`/guides/`, not `../guides/`), so the site must sit at a **domain
 root**. `site/build.js` refuses to build a subpath domain rather than ship broken
 links.
 
-The target is `https://goodstuffscout.com`, served by GitHub Pages from the
-organisation `goodstuffscout`, repository `goodstuffscout.github.io`. Hosting is
-free; the only cost is the domain.
-
-**Buy the domain before the first deploy.** Canonical URLs, Open Graph tags,
-`sitemap.xml` and RSS all point at `goodstuffscout.com`. Publishing with that
-domain unregistered tells Google to index an address someone else can claim.
+The target is `https://goodstuffscout.github.io`, served by GitHub Pages from the
+organisation `goodstuffscout`, repository `goodstuffscout.github.io`. No domain
+purchase is needed; HTTPS is free and automatic.
 
 ## Step 0 — check the domain in config
 
 `site/config.json` should say:
 
 ```json
-"domain": "https://goodstuffscout.com"
+"domain": "https://goodstuffscout.github.io"
 ```
 
-If you decide not to buy the domain, change it to
-`https://goodstuffscout.github.io` instead and skip step 2. Never leave it
-pointing at a domain you do not own.
+This sets the canonical URL, Open Graph URLs, sitemap, RSS and `robots.txt`. If it
+is wrong, search engines are told the wrong address for every page. Then:
 
 ```bash
 node site/build.js
@@ -32,20 +27,7 @@ node site/build.js
 The build prints the domain it used and warns if it still looks like a
 placeholder.
 
-## Step 1 — buy the domain
-
-`goodstuffscout.com` was unregistered when this was written. Check again:
-
-- **Cloudflare Registrar** — <https://dash.cloudflare.com> → Domain Registration.
-  About $11.17/year, sold at wholesale, renews at the same price. Free DNS, free
-  WHOIS privacy.
-- **Spaceship** — about $9.08 for the first year, $10.18 after.
-
-Do not buy a "website builder" bundle; you need the domain and DNS, nothing else.
-After purchase, add the domain to Cloudflare and note the two nameservers it
-assigns — you will paste them into the registrar.
-
-## Step 2 — GitHub Pages
+## Step 1 — GitHub Pages
 
 GitHub serves `<account>.github.io` from a repository of exactly that name,
 where `<account>` is a user or an organisation.
@@ -75,8 +57,7 @@ free organisation is the sanctioned way to get a brand-owned root URL.
 7. Push anything, or run the workflow manually from the **Actions** tab. The
    workflow runs the tests, builds `dist/`, and publishes it. If a test fails,
    nothing deploys.
-8. The site is temporarily live at `https://goodstuffscout.github.io`. Confirm it
-   loads before attaching the domain.
+8. The site is live at `https://goodstuffscout.github.io`.
 
 If you would rather use your personal account, name the repository
 `<your-username>.github.io`, set `site/config.json` to
@@ -86,46 +67,22 @@ If you would rather use your personal account, name the repository
 The workflow lives in `.github/workflows/pages.yml`. It has no dependencies to
 install, so it takes about a minute.
 
-## Step 3 — attach the domain
-
-Do the DNS first, then tell GitHub about the domain; GitHub checks DNS when you
-save, and the check fails if the records are not there yet.
-
-At Cloudflare → DNS → Records, for the `goodstuffscout.com` zone:
-
-| Type | Name | Content | Proxy |
-|---|---|---|---|
-| A | `@` | `185.199.108.153` | DNS only |
-| A | `@` | `185.199.109.153` | DNS only |
-| A | `@` | `185.199.110.153` | DNS only |
-| A | `@` | `185.199.111.153` | DNS only |
-| CNAME | `www` | `goodstuffscout.github.io` | DNS only |
-
-Then in the repository: **Settings → Pages → Custom domain**, enter
-`goodstuffscout.com`, save. When the check goes green, tick **Enforce HTTPS**.
-Certificate issuance can take up to 24 hours; the site is reachable over plain
-HTTP in the meantime.
-
-Leave the Cloudflare proxy (orange cloud) **off** for these records. Proxying
-GitHub Pages breaks certificate issuance.
-
-Once both the apex and `www` records exist, GitHub redirects one to the other
-automatically, so `www.goodstuffscout.com` and `goodstuffscout.com` do not become
-two competing copies.
-
 ## After the first deploy
 
-1. **Google Search Console** (free): add a **Domain** property, verify with the
-   DNS TXT record Cloudflare offers, and submit
-   `https://goodstuffscout.com/sitemap.xml`. This is how pages get indexed at
-   all — without it you are waiting for Google to find you by luck.
-2. **Bing Webmaster Tools** (free): same, and it feeds DuckDuckGo.
-3. Open the live site on a phone and click three links. Root-relative links are
+1. **Google Search Console** (free): add a **URL-prefix** property for
+   `https://goodstuffscout.github.io/`. A Domain property needs DNS control you
+   do not have on a github.io address, so use URL prefix.
+2. Verify with the **HTML file** method: download the file Google gives you,
+   put it in `site/public/`, rebuild, commit, push. The build copies that folder
+   to the root of `dist/`, so the file ends up at the URL Google checks.
+3. Submit `https://goodstuffscout.github.io/sitemap.xml`. This is how pages get
+   indexed at all — without it you are waiting for Google to find you by luck.
+4. **Bing Webmaster Tools** (free): add the site, or import it from Search
+   Console. Bing feeds DuckDuckGo.
+5. Open the live site on a phone and click three links. Root-relative links are
    the thing that breaks when the domain changes.
-4. Check that `robots.txt` and `sitemap.xml` load and contain
-   `goodstuffscout.com`.
-5. Confirm `https://www.goodstuffscout.com` redirects to the apex, or the other
-   way round — but only one of them.
+6. Check that `robots.txt` and `sitemap.xml` load and contain
+   `goodstuffscout.github.io`.
 
 ## Before applying to Amazon Associates
 
@@ -137,14 +94,23 @@ Do not spend it early.
   About page. Reviewers look for a way to reach the person behind the site, and
   its absence is a plausible reason to decline.
 - **The disclosure page live**, saying you earn from qualifying purchases.
-- **A site that has been live and indexed for a while.** A domain registered
+- **A site that has been live and indexed for a while.** A site published
   yesterday with sixteen posts reads as a link farm. Weeks of indexed pages and
   a Search Console record of impressions read as a real site.
 - **No placeholder tags.** Already enforced: links are untagged until
   `affiliateTag` is a real tag, and untagged links are ordinary Amazon links.
 
-## If you change your mind
+## If you buy a domain later
 
-Moving to another domain later is one config change, one rebuild, and a new
-custom domain in Settings → Pages. Nothing in the site hardcodes the address
-except `site/config.json`.
+Nothing in the site hardcodes the address except `site/config.json`. Buy the
+domain, then:
+
+1. Change `domain` in `site/config.json`, rebuild, push.
+2. At the DNS provider, add four `A` records for `@` pointing to
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
+   and a `CNAME` for `www` pointing to `goodstuffscout.github.io`. Keep the
+   records unproxied if the DNS host offers a proxy.
+3. In the repository: **Settings → Pages → Custom domain**, enter the domain,
+   save, then tick **Enforce HTTPS** once the check passes.
+
+That is the entire migration. The github.io address remains a working alias.
