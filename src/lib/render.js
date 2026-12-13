@@ -127,13 +127,16 @@ export function renderTelegram({ date, cfg, deals, claimMode }) {
   return `${out.join('\n')}\n`;
 }
 
-export function buildPushPlan({ date, cfg, deals, rejected, claimMode }) {
+export function buildPushPlan({ date, cfg, deals, rejected, claimMode, dataSource }) {
   return {
     generatedAt: new Date().toISOString(),
     date,
     marketplace: cfg.marketplace,
     niche: cfg.niche,
     claimMode,
+    // Carried into the plan so a consumer (the site) can tell invented prices
+    // from observed ones without trusting the file name or the run order.
+    dataSource,
     commissionRate: cfg.commissionRate,
     disclosure: DISCLOSURE,
     deals: deals.map((d) => {

@@ -40,7 +40,7 @@ export async function run(options = {}) {
 
   const markdown = renderMarkdown({ date, cfg, deals, rejected, econ, claimMode, synthetic });
   const telegram = renderTelegram({ date, cfg, deals, claimMode });
-  const plan = buildPushPlan({ date, cfg, deals, rejected, claimMode });
+  const plan = buildPushPlan({ date, cfg, deals, rejected, claimMode, dataSource: dataset.source });
 
   const mdFile = path.join(paths.output, `${date}-radar.md`);
   const tgFile = path.join(paths.output, `${date}-telegram.txt`);

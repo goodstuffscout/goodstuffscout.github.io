@@ -29,13 +29,13 @@ get told — plus a static site that renders those decisions.
 ## Quick start
 
 ```bash
-npm test                     # 10 assertions on the scoring rules
-node src/cli.js demo         # synthetic 180-day history for 28 products
+npm test                     # 37 tests: scoring, price parsing, Keepa, site links
+node src/cli.js demo         # synthetic 180-day history for the whole catalogue
 node src/cli.js run          # score, rank, emit today's shortlist
 node src/cli.js doctor       # validate data, thresholds, compliance
 node src/cli.js stats        # catalogue economics
-node src/cli.js todo         # products still on placeholder ASINs
-node src/cli.js import-urls --file data/urls.txt
+node src/cli.js pending      # verified ASINs still missing today's price
+node src/cli.js ingest --csv data/prices-YYYY-MM-DD.csv
 ```
 
 Real prices, once you have them:
@@ -65,24 +65,34 @@ node site/build.js --preview-data # include synthetic radar locally, never deplo
 node site/serve.js                # http://localhost:8080
 ```
 
-What it emits: home page with the radar, guide index, one page per guide,
-`about`, `how-we-choose`, `disclosure`, `sitemap.xml`, `feed.xml`, `robots.txt`,
-and JSON-LD on every page.
+What it emits: home page, guide index, one page per guide, `about`,
+`how-we-choose`, `disclosure`, `sitemap.xml`, `feed.xml`, `robots.txt`, and
+JSON-LD on every page.
 
 **No price is ever printed on the site.** Cards link out with "Check price",
 which is both accurate and the only wording the Operating Agreement allows
 without API-sourced data.
 
-Two safety rules are enforced by the build:
+Three safety rules are enforced by the build:
 
-- The radar section is omitted unless `data/dataset.json` says the prices were
-  observed, so synthetic data cannot leak into a deploy.
-- Unverified ASINs fall back to a tagged Amazon search URL instead of a broken
-  `/dp/` link.
+- The radar section is omitted unless the *plan file itself* says its prices were
+  observed. Checking `dataset.json` was not enough: a synthetic plan left over
+  from a demo would still render after real prices were ingested. The plan now
+  carries `dataSource`, and the site believes the plan, not the run order.
+- A `domain` with a path component is a hard error. Every internal link is
+  root-relative, so `user.github.io/repo` would ship a site where nothing
+  navigates. Root domains only; see `DEPLOY.md`.
+- Unverified ASINs fall back to a search URL instead of a broken `/dp/` link, and
+  the placeholder affiliate tag is dropped entirely rather than published as a
+  fake identifier. Untagged links are ordinary Amazon links; `rel="sponsored"` is
+  only emitted when a real tag exists.
 
-Guides reference products by a key derived from the title
+Guides reference products by an explicit `key` in the catalogue
 (`{{product:vitamix-5200-blender}}`) or by category (`{{products:grinder}}`), so
 replacing an ASIN never breaks a page.
+
+Publishing is free and documented in `DEPLOY.md`; `.github/workflows/pages.yml`
+runs the tests, builds, and deploys to GitHub Pages on every push to `main`.
 
 ---
 
@@ -204,14 +214,17 @@ matches the intended item.
 
 ## Not built yet
 
-- **25 of 28 ASINs are still placeholders.** Run `node src/cli.js todo`, open the
-  search links, paste the listing URLs into `data/urls.txt`, then
-  `node src/cli.js import-urls --file data/urls.txt`.
-- **No history yet.** Day 1 was collected by hand from the browser on 2026-12-13.
-  The radar stays silent for roughly 90 days while a baseline accumulates; that is
-  the gate working, not a bug. `node src/cli.js pending` lists what today still needs.
-- **35 more guides.** Six are written. The remaining clusters (coffee brewing,
-  bakeware, storage, small appliances) are a content backlog, not a code problem.
+- **No history yet.** Day 1 was collected by hand from the browser on 2026-12-13:
+  29 ASINs, real USD buy-box prices, merchant recorded. The radar stays silent for
+  roughly 90 days while a baseline accumulates; that is the gate working, not a bug.
+  `node src/cli.js pending` lists what today still needs.
+- **27 more guides.** Thirteen are written, seven of them head-to-head comparisons
+  with both products verified and linkable. The remaining clusters (bakeware,
+  storage, small appliances) need catalogue entries before they can be written.
+- **Not deployed.** `site/build.js` refuses a subpath domain because every internal
+  link is root-relative. `DEPLOY.md` has the free paths (GitHub Pages, Netlify Drop).
+- **No contact address on the About page.** It needs a real email before the
+  Associates application; absent contact details are a plausible reason to decline.
 - **No publisher.** Telegram/push delivery is still manual: copy
   `output/YYYY-MM-DD-telegram.txt` and post it.
 - **No email capture**, deliberately: Amazon requires approval before links go

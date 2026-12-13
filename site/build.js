@@ -119,13 +119,19 @@ function renderGuide(guide) {
 
 const datasetFile = path.join(DATA, 'dataset.json');
 const dataset = fs.existsSync(datasetFile) ? loadJson(datasetFile) : { source: 'unknown' };
-const radarAllowed =
-  dataset.source === 'observed' ||
-  (process.argv.includes('--preview-data') && dataset.source === 'synthetic');
+const preview = process.argv.includes('--preview-data');
+const radarAllowed = dataset.source === 'observed' || (preview && dataset.source === 'synthetic');
 
 function renderIndex() {
   const plan = radarAllowed ? latestPlan() : null;
-  const deals = plan?.deals ?? [];
+
+  // The plan carries the source its prices came from. A synthetic plan left over
+  // from a demo must never render on a build that has since ingested real prices,
+  // so the plan's own label is what decides, not the dataset's.
+  const usable =
+    plan &&
+    (plan.dataSource === 'observed' || (preview && plan.dataSource === 'synthetic'));
+  const deals = usable ? plan.deals ?? [] : [];
   const radar = deals
     .map((deal) => {
       const product = catalogue.find((p) => p.asin === deal.asin);
@@ -137,26 +143,29 @@ function renderIndex() {
     .filter(Boolean)
     .join('\n');
 
+  // A section that says "nothing here yet" above the fold is worse than no
+  // section. The radar appears when it has something measured to say, and the
+  // hero already explains the premise until then.
+  const radarSection = radar
+    ? `<section>
+  <h2>Today's radar</h2>
+  ${
+    dataset.source === 'synthetic'
+      ? '<p class="preview-flag">Preview build — these deals are synthetic test data, not live prices.</p>'
+      : ''
+  }
+  <p class="note">Ranked by discount against each product's own 90-day median, how rarely that price appears, and what it pays. Updated ${esc(plan.date)}.</p>
+  <div class="grid">${radar}</div>
+</section>`
+    : '';
+
   const body = `<section class="hero">
   <p class="kicker">Kitchen · Amazon US</p>
   <h1>Kitchen gear worth buying — and when</h1>
   <p class="lede">We track what kitchen equipment actually costs over time, so a discount has to earn its place. No list prices presented as savings, no "deals" that are on sale all year.</p>
 </section>
 
-<section>
-  <h2>Today's radar</h2>
-  ${
-    radar
-      ? `${
-          dataset.source === 'synthetic'
-            ? '<p class="preview-flag">Preview build — these deals are synthetic test data, not live prices.</p>'
-            : ''
-        }
-  <p class="note">Ranked by discount against each product's own 90-day median, how rarely that price appears, and what it pays. Updated ${esc(plan.date)}.</p>
-  <div class="grid">${radar}</div>`
-      : `<p class="note">No live radar yet. Deals appear here once real price history has been collected; the site will not publish a discount it has not measured.</p>`
-  }
-</section>
+${radarSection}
 
 <section>
   <h2>Buying guides</h2>
