@@ -20,3 +20,7 @@ We are not a lab and we do not claim to have tested every unit with instruments.
 ## Corrections
 
 If something here is wrong, it should be corrected rather than quietly deleted. The editorial policy is on the [how we choose](/how-we-choose/) page.
+
+## Contact
+
+Email [kitchenradar.hello@gmail.com](mailto:kitchenradar.hello@gmail.com) — corrections, complaints about a recommendation, or a product you think we have wrong. One person reads it. No press releases, please.
