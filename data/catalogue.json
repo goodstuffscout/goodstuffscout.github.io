@@ -293,5 +293,65 @@
     "listPrice": 499,
     "verified": true,
     "note": "short 48oz jar, personal cup included"
+  },
+  {
+    "asin": "B07N3GQGFF",
+    "key": "nordic-ware-half-sheet-2-pack",
+    "title": "Nordic Ware Naturals Half Sheet, 2-Pack",
+    "brand": "Nordic Ware",
+    "category": "bakeware",
+    "listPrice": 40,
+    "verified": true,
+    "note": "aluminium half sheet, the workhorse size"
+  },
+  {
+    "asin": "B00282JL7G",
+    "key": "usa-pan-half-sheet",
+    "title": "USA Pan Half Sheet Pan",
+    "brand": "USA Pan",
+    "category": "bakeware",
+    "listPrice": 40,
+    "verified": true,
+    "note": "aluminised steel, corrugated, commercial gauge"
+  },
+  {
+    "asin": "B0029JQEIC",
+    "key": "usa-pan-loaf-pan",
+    "title": "USA Pan 1 lb Loaf Pan",
+    "brand": "USA Pan",
+    "category": "bakeware",
+    "listPrice": 22,
+    "verified": true,
+    "note": "standard 1 lb bread tin"
+  },
+  {
+    "asin": "B07TBBL1C2",
+    "key": "oxo-pop-10-piece",
+    "title": "OXO Good Grips 10-Piece POP Container Set",
+    "brand": "OXO",
+    "category": "storage",
+    "listPrice": 130,
+    "verified": true,
+    "note": "push-button airtight, modular"
+  },
+  {
+    "asin": "B07X5Y11CB",
+    "key": "rubbermaid-brilliance-24-piece",
+    "title": "Rubbermaid Brilliance 24-Piece Storage Set",
+    "brand": "Rubbermaid",
+    "category": "storage",
+    "listPrice": 40,
+    "verified": true,
+    "note": "Tritan, latching lids, cheap per litre"
+  },
+  {
+    "asin": "B0DJTPQKRP",
+    "key": "pyrex-freshlock-10-pack",
+    "title": "Pyrex Freshlock 10-Pack Glass Storage",
+    "brand": "Pyrex",
+    "category": "storage",
+    "listPrice": 60,
+    "verified": true,
+    "note": "glass base, oven safe without the lid"
   }
 ]

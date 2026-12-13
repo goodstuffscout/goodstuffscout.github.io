@@ -218,9 +218,10 @@ matches the intended item.
   29 ASINs, real USD buy-box prices, merchant recorded. The radar stays silent for
   roughly 90 days while a baseline accumulates; that is the gate working, not a bug.
   `node src/cli.js pending` lists what today still needs.
-- **27 more guides.** Thirteen are written, seven of them head-to-head comparisons
-  with both products verified and linkable. The remaining clusters (bakeware,
-  storage, small appliances) need catalogue entries before they can be written.
+- **24 more guides.** Sixteen are written, ten of them head-to-head comparisons
+  with both products verified and linkable. Bakeware and storage now have
+  catalogue entries; the remaining clusters are small appliances depth and
+  seasonal (gifting, back to school).
 - **Not deployed.** `site/build.js` refuses a subpath domain because every internal
   link is root-relative. `DEPLOY.md` has the free paths (GitHub Pages, Netlify Drop).
 - **No contact address on the About page.** It needs a real email before the
