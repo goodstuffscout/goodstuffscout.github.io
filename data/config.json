@@ -1,0 +1,28 @@
+{
+  "marketplace": "amazon.com",
+  "niche": "kitchen",
+  "affiliateTag": "REPLACE-ME-20",
+  "commissionRate": 0.045,
+  "commissionNote": "Amazon US standard rate for Kitchen is 4.5%. Verified against the Associates commission statement in Dec 2026. Re-check Associates Central before building a revenue forecast on it.",
+
+  "thresholds": {
+    "minDiscountVsMedian": 0.08,
+    "maxDistanceFromLow": 0.15,
+    "minHistoryDays": 90,
+    "minPrice": 60,
+    "minCommission": 8,
+    "minRarity": 0.55,
+    "maxStaleDays": 7,
+    "maxPostsPerDay": 5
+  },
+
+  "human": {
+    "channelMembers": 300,
+    "reachPerPost": 0.6,
+    "clickRate": 0.06,
+    "purchaseRate": 0.04,
+    "postsPerDay": 3
+  },
+
+  "targetMonthly": 1000
+}

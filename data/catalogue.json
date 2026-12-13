@@ -1,0 +1,297 @@
+[
+  {
+    "asin": "B0BBYNPV33",
+    "key": "breville-barista-express-impress",
+    "title": "Breville Barista Express Impress",
+    "brand": "Breville",
+    "category": "espresso",
+    "listPrice": 899,
+    "demoHero": true,
+    "verified": true,
+    "note": "semi-auto with built-in grinder"
+  },
+  {
+    "asin": "B07RQ3NL76",
+    "key": "gaggia-classic-evo-pro",
+    "title": "Gaggia Classic Evo Pro",
+    "brand": "Gaggia",
+    "category": "espresso",
+    "listPrice": 499,
+    "verified": true,
+    "note": "entry manual, 58mm portafilter"
+  },
+  {
+    "asin": "B078WMLXXG",
+    "key": "breville-barista-touch-bes880",
+    "title": "Breville Barista Touch BES880",
+    "brand": "Breville",
+    "category": "espresso",
+    "listPrice": 899,
+    "verified": true,
+    "note": "touchscreen, built-in grinder"
+  },
+  {
+    "asin": "B0BW272XCV",
+    "key": "baratza-encore-esp",
+    "title": "Baratza Encore ESP",
+    "brand": "Baratza",
+    "category": "grinder",
+    "listPrice": 199,
+    "verified": true,
+    "note": "entry espresso-capable"
+  },
+  {
+    "asin": "B0D962ZSCM",
+    "key": "df64-gen-2",
+    "title": "DF64 Gen 2",
+    "brand": "Turin",
+    "category": "grinder",
+    "listPrice": 399,
+    "verified": true,
+    "note": "64mm flat burr, single dose"
+  },
+  {
+    "asin": "B07CSKGLMM",
+    "key": "oxo-brew-conical-burr-grinder",
+    "title": "OXO Brew Conical Burr Grinder",
+    "brand": "OXO",
+    "category": "grinder",
+    "listPrice": 99,
+    "verified": true,
+    "note": "budget all-rounder"
+  },
+  {
+    "asin": "B0BG6NMWBW",
+    "key": "miicoffee-df83-gen-2",
+    "title": "MiiCoffee DF83 Gen 2",
+    "brand": "MiiCoffee",
+    "category": "grinder",
+    "listPrice": 549,
+    "verified": true,
+    "note": "83mm flat burr, single dose"
+  },
+  {
+    "asin": "B07QMY8GLX",
+    "key": "baratza-virtuoso-plus",
+    "title": "Baratza Virtuoso+",
+    "brand": "Baratza",
+    "category": "grinder",
+    "listPrice": 299,
+    "verified": true,
+    "note": "filter and drip, stepped"
+  },
+  {
+    "asin": "B093DYPBYR",
+    "key": "moccamaster-kbgv-select",
+    "title": "Technivorm Moccamaster KBGV Select",
+    "brand": "Technivorm",
+    "category": "coffee",
+    "listPrice": 359,
+    "verified": true,
+    "note": "SCA certified batch brewer"
+  },
+  {
+    "asin": "B005H8KD3E",
+    "key": "all-clad-d3-10-piece",
+    "title": "All-Clad D3 10-Piece Cookware Set",
+    "brand": "All-Clad",
+    "category": "cookware",
+    "listPrice": 799,
+    "verified": true,
+    "note": "tri-ply stainless"
+  },
+  {
+    "asin": "B00VA5HG0Q",
+    "key": "le-creuset-5-5-qt-round-dutch-oven",
+    "title": "Le Creuset 5.5 qt Round Dutch Oven",
+    "brand": "Le Creuset",
+    "category": "cookware",
+    "listPrice": 419,
+    "demoHero": true,
+    "verified": true,
+    "note": "enamelled cast iron, cerise"
+  },
+  {
+    "asin": "B003G65YQ0",
+    "key": "staub-4-qt-cocotte",
+    "title": "Staub 4 qt Cocotte",
+    "brand": "Staub",
+    "category": "cookware",
+    "listPrice": 259,
+    "verified": true,
+    "note": "enamelled cast iron, black matte"
+  },
+  {
+    "asin": "B0GK34FJ7R",
+    "key": "lodge-12-inch-cast-iron-skillet",
+    "title": "Lodge 12-Inch Cast Iron Skillet",
+    "brand": "Lodge",
+    "category": "cookware",
+    "listPrice": 34,
+    "verified": true,
+    "note": "below minPrice on purpose"
+  },
+  {
+    "asin": "B085V653KM",
+    "key": "wusthof-classic-8-inch",
+    "title": "Wusthof Classic 8-Inch Chef's Knife",
+    "brand": "Wusthof",
+    "category": "knives",
+    "listPrice": 189,
+    "verified": true,
+    "note": "forged, German steel"
+  },
+  {
+    "asin": "B009ZB834U",
+    "key": "zwilling-pro-8-inch",
+    "title": "Zwilling Pro 8-Inch Chef's Knife",
+    "brand": "Zwilling",
+    "category": "knives",
+    "listPrice": 149,
+    "verified": true,
+    "note": "bolster design"
+  },
+  {
+    "asin": "B09SHZN28W",
+    "key": "made-in-8-inch-chef-knife",
+    "title": "Made In 8-Inch Chef Knife",
+    "brand": "Made In",
+    "category": "knives",
+    "listPrice": 129,
+    "verified": true,
+    "note": "made in France, full tang"
+  },
+  {
+    "asin": "B00007G309",
+    "key": "kitchenaid-artisan-5-quart",
+    "title": "KitchenAid Artisan 5-Quart Stand Mixer",
+    "brand": "KitchenAid",
+    "category": "appliance",
+    "listPrice": 449,
+    "verified": true,
+    "note": "tilt-head, 10 speeds"
+  },
+  {
+    "asin": "B01AXM4WV2",
+    "key": "cuisinart-14-cup",
+    "title": "Cuisinart Custom 14-Cup Food Processor",
+    "brand": "Cuisinart",
+    "category": "appliance",
+    "listPrice": 249,
+    "verified": true,
+    "note": "classic workhorse"
+  },
+  {
+    "asin": "B008H4SLV6",
+    "key": "vitamix-5200-blender",
+    "title": "Vitamix 5200 Blender",
+    "brand": "Vitamix",
+    "category": "appliance",
+    "listPrice": 549,
+    "demoHero": true,
+    "verified": true,
+    "note": "high ticket, low discount frequency"
+  },
+  {
+    "asin": "B085FTBLC6",
+    "key": "breville-smart-oven-air-fryer",
+    "title": "Breville Smart Oven Air Fryer",
+    "brand": "Breville",
+    "category": "appliance",
+    "listPrice": 399,
+    "verified": true,
+    "note": "countertop oven, BOV860"
+  },
+  {
+    "asin": "B08QXB9BH5",
+    "key": "ninja-creami",
+    "title": "Ninja Creami Ice Cream Maker",
+    "brand": "Ninja",
+    "category": "appliance",
+    "listPrice": 199,
+    "demoHero": true,
+    "verified": true,
+    "note": "high velocity, frequent promos"
+  },
+  {
+    "asin": "B00FLYWNYQ",
+    "key": "instant-pot-duo-6-quart",
+    "title": "Instant Pot Duo 6-Quart",
+    "brand": "Instant Pot",
+    "category": "appliance",
+    "listPrice": 99,
+    "demoAlwaysOnSale": true,
+    "verified": true,
+    "note": "always-on-sale trap: good test case"
+  },
+  {
+    "asin": "B079D9B82W",
+    "key": "oxo-11-lb-scale",
+    "title": "OXO Good Grips 11 lb Kitchen Scale",
+    "brand": "OXO",
+    "category": "prep",
+    "listPrice": 57,
+    "verified": true,
+    "note": "below minPrice on purpose"
+  },
+  {
+    "asin": "B07JVD78TT",
+    "key": "breville-bambino-plus",
+    "title": "Breville Bambino Plus",
+    "brand": "Breville",
+    "category": "espresso",
+    "listPrice": 499,
+    "verified": true,
+    "note": "thermojet, auto steam wand, no grinder"
+  },
+  {
+    "asin": "B00VWMFLQ8",
+    "key": "le-creuset-7-25-qt-round-dutch-oven",
+    "title": "Le Creuset 7.25 qt Round Dutch Oven",
+    "brand": "Le Creuset",
+    "category": "cookware",
+    "listPrice": 460,
+    "verified": true,
+    "note": "large-format enamelled cast iron"
+  },
+  {
+    "asin": "B0BRNWWGJ5",
+    "key": "kitchenaid-7-quart-bowl-lift",
+    "title": "KitchenAid 7-Quart Bowl-Lift Stand Mixer",
+    "brand": "KitchenAid",
+    "category": "appliance",
+    "listPrice": 599,
+    "verified": true,
+    "note": "bowl-lift, higher torque for dough"
+  },
+  {
+    "asin": "B01AXN5VUC",
+    "key": "cuisinart-11-cup",
+    "title": "Cuisinart Custom 11-Cup Food Processor",
+    "brand": "Cuisinart",
+    "category": "appliance",
+    "listPrice": 249,
+    "verified": true,
+    "note": "smaller sibling of the 14-cup"
+  },
+  {
+    "asin": "B006ZNCMBQ",
+    "key": "all-clad-d5-10-piece",
+    "title": "All-Clad D5 10-Piece Cookware Set",
+    "brand": "All-Clad",
+    "category": "cookware",
+    "listPrice": 1100,
+    "verified": true,
+    "note": "5-ply, heavier than D3"
+  },
+  {
+    "asin": "B0HLR92RZ1",
+    "key": "vitamix-propel-510",
+    "title": "Vitamix Propel 510",
+    "brand": "Vitamix",
+    "category": "appliance",
+    "listPrice": 499,
+    "verified": true,
+    "note": "short 48oz jar, personal cup included"
+  }
+]

@@ -1,0 +1,9 @@
+# Working data, not source. These hold scraped price history and generated
+# output; the site is built from data/catalogue.json and site/content/.
+data/observations.json
+output/
+dist/
+
+node_modules/
+*.log
+.env

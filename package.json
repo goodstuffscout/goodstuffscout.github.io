@@ -1,0 +1,19 @@
+{
+  "name": "kitchen-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deal-scoring pipeline for an Amazon US kitchen affiliate channel.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "demo": "node src/cli.js demo",
+    "run": "node src/cli.js run",
+    "doctor": "node src/cli.js doctor",
+    "stats": "node src/cli.js stats",
+    "fetch": "node src/cli.js fetch",
+    "pending": "node src/cli.js pending",
+    "site": "node site/build.js",
+    "preview": "node site/serve.js",
+    "test": "node --test test/"
+  }
+}

@@ -1,0 +1,4 @@
+# <catalogue-asin> <amazon-url>
+# One line per product. The ASIN is extracted from the URL.
+# Example:
+# B0DEMOK003 https://www.amazon.com/Breville-BES920-Dual-Boiler/dp/B0XXXXXXXXXX
