@@ -1,25 +1,29 @@
-# Publishing the site, for $0
+# Publishing the site, for ~$11 a year
 
-The site is static HTML. It needs a host, not a server. Two free routes work; both
-require the site to sit at a **domain root**, because every internal link is
-root-relative (`/guides/`, not `../guides/`). A GitHub *project* page
-(`user.github.io/repo/`) will break navigation, and `site/build.js` refuses to
-build a subpath domain rather than ship broken links.
+The site is static HTML. It needs a host, not a server. Every internal link is
+root-relative (`/guides/`, not `../guides/`), so the site must sit at a **domain
+root**. `site/build.js` refuses to build a subpath domain rather than ship broken
+links.
 
-The repository is already configured for `https://worthfullprice.github.io`, and
-the About page carries the contact address. If you choose a different account
-name, change both before pushing.
+The target is `https://goodstuffscout.com`, served by GitHub Pages from the
+organisation `goodstuffscout`, repository `goodstuffscout.github.io`. Hosting is
+free; the only cost is the domain.
 
-## Step 0 — check the domain
+**Buy the domain before the first deploy.** Canonical URLs, Open Graph tags,
+`sitemap.xml` and RSS all point at `goodstuffscout.com`. Publishing with that
+domain unregistered tells Google to index an address someone else can claim.
+
+## Step 0 — check the domain in config
 
 `site/config.json` should say:
 
 ```json
-"domain": "https://worthfullprice.github.io"
+"domain": "https://goodstuffscout.com"
 ```
 
-This sets the canonical URL, Open Graph URLs, sitemap, RSS and `robots.txt`. If it
-is wrong, search engines are told the wrong address for every page. Then:
+If you decide not to buy the domain, change it to
+`https://goodstuffscout.github.io` instead and skip step 2. Never leave it
+pointing at a domain you do not own.
 
 ```bash
 node site/build.js
@@ -28,27 +32,38 @@ node site/build.js
 The build prints the domain it used and warns if it still looks like a
 placeholder.
 
-## Route A — GitHub Pages (free, automatic)
+## Step 1 — buy the domain
 
-The site must live at a root address, so the repository name decides the URL.
-GitHub serves `<account>.github.io` from a repository of exactly that name, where
-`<account>` is a user or an organisation.
+`goodstuffscout.com` was unregistered when this was written. Check again:
 
-Use an **organisation** for the brand name. GitHub allows one free personal
-account per person; a second personal account for a business violates that rule,
-while a free organisation is the sanctioned way to get the brand URL.
+- **Cloudflare Registrar** — <https://dash.cloudflare.com> → Domain Registration.
+  About $11.17/year, sold at wholesale, renews at the same price. Free DNS, free
+  WHOIS privacy.
+- **Spaceship** — about $9.08 for the first year, $10.18 after.
+
+Do not buy a "website builder" bundle; you need the domain and DNS, nothing else.
+After purchase, add the domain to Cloudflare and note the two nameservers it
+assigns — you will paste them into the registrar.
+
+## Step 2 — GitHub Pages
+
+GitHub serves `<account>.github.io` from a repository of exactly that name,
+where `<account>` is a user or an organisation.
+
+Use an **organisation** for the brand. GitHub allows one free personal account
+per person; a second personal account for a business violates that rule, while a
+free organisation is the sanctioned way to get a brand-owned root URL.
 
 1. Sign in at <https://github.com> with your existing account.
 2. Open <https://github.com/organizations/plan> and choose **Free**.
-3. Organisation name: `worthfullprice`. Use the site's contact address as the
+3. Organisation name: `goodstuffscout`. Use the site's contact address as the
    organisation email.
 4. Inside the organisation, create a **public** repository named exactly
-   `worthfullprice.github.io` — empty, no README, no .gitignore.
-5. Push this folder. With GitHub Desktop: *Add local repository* → this folder →
-   *Publish*. From a terminal:
+   `goodstuffscout.github.io` — empty, no README, no .gitignore.
+5. Push this folder. From a terminal:
 
    ```bash
-   git remote add origin https://github.com/worthfullprice/worthfullprice.github.io.git
+   git remote add origin https://github.com/goodstuffscout/goodstuffscout.github.io.git
    git push -u origin main
    ```
 
@@ -60,7 +75,8 @@ while a free organisation is the sanctioned way to get the brand URL.
 7. Push anything, or run the workflow manually from the **Actions** tab. The
    workflow runs the tests, builds `dist/`, and publishes it. If a test fails,
    nothing deploys.
-8. The site is live at `https://worthfullprice.github.io`.
+8. The site is temporarily live at `https://goodstuffscout.github.io`. Confirm it
+   loads before attaching the domain.
 
 If you would rather use your personal account, name the repository
 `<your-username>.github.io`, set `site/config.json` to
@@ -70,29 +86,46 @@ If you would rather use your personal account, name the repository
 The workflow lives in `.github/workflows/pages.yml`. It has no dependencies to
 install, so it takes about a minute.
 
-## Route B — Netlify Drop (free, no repository)
+## Step 3 — attach the domain
 
-Fastest way to get a URL in front of you:
+Do the DNS first, then tell GitHub about the domain; GitHub checks DNS when you
+save, and the check fails if the records are not there yet.
 
-1. Set `site/config.json` domain to `https://<something>.netlify.app`.
-2. `node site/build.js`
-3. Drag the `dist` folder onto <https://app.netlify.com/drop>.
-4. Create a free account to keep the site. Rename the site in *Site settings* if
-   you want a better subdomain, and update `site/config.json` to match.
+At Cloudflare → DNS → Records, for the `goodstuffscout.com` zone:
 
-No deploy automation this way; re-drag after changes. Fine for the first week,
-less fine once you are publishing weekly.
+| Type | Name | Content | Proxy |
+|---|---|---|---|
+| A | `@` | `185.199.108.153` | DNS only |
+| A | `@` | `185.199.109.153` | DNS only |
+| A | `@` | `185.199.110.153` | DNS only |
+| A | `@` | `185.199.111.153` | DNS only |
+| CNAME | `www` | `goodstuffscout.github.io` | DNS only |
+
+Then in the repository: **Settings → Pages → Custom domain**, enter
+`goodstuffscout.com`, save. When the check goes green, tick **Enforce HTTPS**.
+Certificate issuance can take up to 24 hours; the site is reachable over plain
+HTTP in the meantime.
+
+Leave the Cloudflare proxy (orange cloud) **off** for these records. Proxying
+GitHub Pages breaks certificate issuance.
+
+Once both the apex and `www` records exist, GitHub redirects one to the other
+automatically, so `www.goodstuffscout.com` and `goodstuffscout.com` do not become
+two competing copies.
 
 ## After the first deploy
 
-1. **Google Search Console** (free): add the property, verify with the HTML tag
-   (paste it into `site/public/` or the layout `<head>`), submit
-   `https://worthfullprice.github.io/sitemap.xml`. This is how pages get indexed
-   at all — without it you are waiting for Google to find you by luck.
+1. **Google Search Console** (free): add a **Domain** property, verify with the
+   DNS TXT record Cloudflare offers, and submit
+   `https://goodstuffscout.com/sitemap.xml`. This is how pages get indexed at
+   all — without it you are waiting for Google to find you by luck.
 2. **Bing Webmaster Tools** (free): same, and it feeds DuckDuckGo.
 3. Open the live site on a phone and click three links. Root-relative links are
    the thing that breaks when the domain changes.
-4. Check that `robots.txt` and `sitemap.xml` load and contain the real domain.
+4. Check that `robots.txt` and `sitemap.xml` load and contain
+   `goodstuffscout.com`.
+5. Confirm `https://www.goodstuffscout.com` redirects to the apex, or the other
+   way round — but only one of them.
 
 ## Before applying to Amazon Associates
 
@@ -100,7 +133,7 @@ The application is one-shot: a rejection is not an invitation to reapply later.
 Do not spend it early.
 
 - **10 or more original posts.** There are 16.
-- **A working contact address.** Set: `worthfullprice@gmail.com`, linked from the
+- **A working contact address.** Set: `goodstuffscout@gmail.com`, linked from the
   About page. Reviewers look for a way to reach the person behind the site, and
   its absence is a plausible reason to decline.
 - **The disclosure page live**, saying you earn from qualifying purchases.
@@ -110,11 +143,8 @@ Do not spend it early.
 - **No placeholder tags.** Already enforced: links are untagged until
   `affiliateTag` is a real tag, and untagged links are ordinary Amazon links.
 
-## The one thing worth paying for, eventually
+## If you change your mind
 
-`worthfullprice.github.io` works and costs nothing. `worthfullprice.com` was
-unregistered when this was written — check it again, and if it is still free,
-roughly $10–12 a year is the highest-return purchase in this project: it is what
-separates a site that looks like a business from one that looks like a weekend.
-It is not required to start, and it is not required to earn. Buy it once the site
-has traffic worth protecting.
+Moving to another domain later is one config change, one rebuild, and a new
+custom domain in Settings → Pages. Nothing in the site hardcodes the address
+except `site/config.json`.

@@ -50,7 +50,7 @@ export async function run(options = {}) {
   writeText(tgFile, telegram);
   writeJson(planFile, plan);
 
-  console.log(`\nWorth Full Price — ${date}`);
+  console.log(`\nGood Stuff Scout — ${date}`);
   console.log(
     `${cfg.marketplace} · ${pct(cfg.commissionRate, 1)} kitchen · claim mode: ${claimMode}`
   );

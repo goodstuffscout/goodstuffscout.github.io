@@ -1,9 +1,9 @@
 ---
 title: About this site
-description: Who writes Worth Full Price, how it is funded, and what it refuses to do.
+description: Who writes Good Stuff Scout, how it is funded, and what it refuses to do.
 ---
 
-Worth Full Price tracks what good kitchen equipment costs over time and publishes buying advice built on that data. The kitchen is where it starts; the method — observe the price, ignore the marketing, name the trade-off — is the same for anything else worth buying once.
+Good Stuff Scout tracks what good kitchen equipment costs over time and publishes buying advice built on that data. The kitchen is where it starts; the method — observe the price, ignore the marketing, name the trade-off — is the same for anything else worth buying once.
 
 It is run by one editor with research tooling, not by a content agency, and every guide carries a date because that is the only honest way to present buying advice about products whose prices move weekly.
 
@@ -25,4 +25,4 @@ If something here is wrong, it should be corrected rather than quietly deleted. 
 
 ## Contact
 
-Email [worthfullprice@gmail.com](mailto:worthfullprice@gmail.com) — corrections, complaints about a recommendation, or a product you think we have wrong. One person reads it. No press releases, please.
+Email [goodstuffscout@gmail.com](mailto:goodstuffscout@gmail.com) — corrections, complaints about a recommendation, or a product you think we have wrong. One person reads it. No press releases, please.

@@ -1,4 +1,4 @@
-# Worth Full Price
+# Good Stuff Scout
 
 A deal-scoring pipeline for an Amazon US **kitchen** affiliate channel, published
 under a brand that is deliberately not kitchen-only: the catalogue starts in the
